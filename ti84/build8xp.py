@@ -44,6 +44,9 @@ def tokenize(src, names):
                 # "DEC" stays three letters instead of a command token
                 if in_str and L > 1 and any(c.isalnum() for c in piece):
                     continue
+                # R² is the stats variable, not R squared: never use it
+                if piece in ("R²", "r²"):
+                    continue
                 if piece in names:
                     break
             else:

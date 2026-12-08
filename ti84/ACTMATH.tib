@@ -1,0 +1,317 @@
+Degree
+Lbl M
+ClrHome
+Menu("ACT MATH 1/3","FRACTION+REST",A,"MEAN/MEDIAN",B,"BOARD CUTS",C,"P(A OR B)",D,"DRAW NO REPLACE",E,"ADD FOR PROB",F,"NEXT PAGE",N)
+Lbl N
+Menu("ACT MATH 2/3","DECIBEL/LOG",G,"TRIANGLES",H,"WEIGHTED AVG",I,"POLYGON AREA",J,"CIRCLE/CHORD",K,"MIN/MAX INEQ",L,"NEXT PAGE",O)
+Lbl O
+Menu("ACT MATH 3/3","RATIO CHAIN",P,"RADICALS",Q,"QUADRATIC",R,"2 POINTS/LINE",S,"MAX % GROUP",T,"BACK TO PAGE 1",M,"QUIT",Z)
+Lbl Z
+ClrHome
+Stop
+Lbl W
+Pause 
+Goto M
+Lbl A
+ClrHome
+Disp "FRACTIONS IN { }","EX: {1/2,1/3}"
+Input "FRACS:",L₁
+Input "REST COUNT:",R
+1-sum(L₁)→F
+R/F→T
+ClrHome
+Disp "REST FRACTION",F►Frac,"TOTAL",T►Frac,"EACH PART",TL₁►Frac
+Goto W
+Lbl B
+ClrHome
+Disp "LIST IN { }","EX: {87,85,78}"
+Input "LIST:",L₁
+SortA(L₁)
+dim(L₁)→N
+0→M
+0→K
+For(I,1,N)
+sum(L₁=L₁(I))→C
+If C>M
+Then
+C→M
+L₁(I)→K
+End
+End
+ClrHome
+Disp "SORTED",L₁,"MEAN",mean(L₁)►Frac,"MEDIAN",median(L₁)►Frac,"RANGE",max(L₁)-min(L₁)
+If M>1
+Then
+Disp "MODE",K
+Else
+Disp "NO MODE"
+End
+Goto W
+Lbl C
+ClrHome
+Disp "USE SAME UNITS!","FT TO IN: 6.5*12"
+Input "BOARD LENGTH:",L
+Input "PIECE LENGTH:",P
+Input "WASTE PER CUT:",W
+int((L+W)/(P+W)+.000001)→N
+ClrHome
+Disp "PIECES",N,"LENGTH USED",(NP+(N-1)W)►Frac
+Goto W
+Lbl D
+ClrHome
+Input "P(A)=",A
+Input "P(B)=",B
+ClrHome
+Disp "MUTUALLY EXCLUSIVE","  A OR B",(A+B)►Frac,"INDEPENDENT","  A AND B",AB►Frac,"  A OR B",(A+B-AB)►Frac
+Goto W
+Lbl E
+ClrHome
+Disp "DRAW, NO REPLACING"
+Input "TOTAL ITEMS:",N
+Input "ITEMS OF COLOR:",G
+Input "HOW MANY DRAWN:",K
+Input "WANT EXACTLY:",J
+(G nCr J)((N-G) nCr (K-J))/(N nCr K)→P
+Disp "PROBABILITY",P►Frac
+Goto W
+Lbl F
+ClrHome
+Disp "ADD ITEMS TO GET","A PROBABILITY"
+Input "TARGET ITEMS NOW:",K
+Input "OTHER ITEMS NOW:",O
+Input "WANTED PROB:",P
+K/P→T
+Disp "TOTAL NEEDED",T►Frac,"ADD THIS MANY",(T-K-O)►Frac
+Goto W
+Lbl G
+Menu("D=10LOG(I/10^-12)","KNOW D, FIND I",GA,"KNOW I, FIND D",GB)
+Lbl GA
+ClrHome
+Input "DECIBELS D:",D
+D/10-12→E
+Disp "I=10^(EXPONENT)","EXPONENT",E,"I",₁₀^(E)
+Goto W
+Lbl GB
+ClrHome
+Input "INTENSITY I:",I
+Disp "DECIBELS",10log(I)+120
+Goto W
+Lbl H
+Menu("TRIANGLES","LAW OF SINES",HA,"LAW OF COSINES",HB,"3RD SIDE RANGE",HC)
+Lbl HA
+ClrHome
+Disp "ENTER 2 ANGLES"
+Input "ANGLE A:",A
+Input "ANGLE B:",B
+180-A-B→C
+Menu("KNOWN SIDE IS","OPPOSITE ANGLE A",HD,"OPPOSITE ANGLE B",HE,"OPPOSITE ANGLE C",HF)
+Lbl HD
+A→O
+Goto HG
+Lbl HE
+B→O
+Goto HG
+Lbl HF
+C→O
+Lbl HG
+ClrHome
+Input "THAT SIDE:",S
+S/sin(O)→K
+ClrHome
+Disp "ANGLE C",C,"SIDE=S*SIN(ANG)/SIN(O)"
+Disp "S",S,"O",O
+Disp "SIDE A (OPP A)",Ksin(A),"SIDE B (OPP B)",Ksin(B)
+Pause 
+Disp "SIDE C (OPP C)",Ksin(C)
+Goto W
+Lbl HB
+ClrHome
+Input "SIDE A:",A
+Input "SIDE B:",B
+Disp "ANGLE C IS BETWEEN","A AND B. 0=UNKNOWN"
+Input "ANGLE C:",C
+If C≠0
+Then
+Disp "SIDE C",√(A²+B²-2ABcos(C))
+Else
+Input "SIDE C:",S
+Disp "ANGLE C",cos⁻¹((A²+B²-S²)/(2AB))
+End
+Goto W
+Lbl HC
+ClrHome
+Input "SIDE A:",A
+Input "SIDE B:",B
+Disp "3RD SIDE IS MORE","THAN",abs(A-B),"AND LESS THAN",A+B
+Goto W
+Lbl I
+ClrHome
+Disp "COUNT 0 TO FINISH"
+0→T
+0→S
+Repeat N=0
+Input "COUNT:",N
+If N≠0
+Then
+Input "VALUE EACH:",V
+T+N→T
+S+NV→S
+End
+End
+ClrHome
+Disp "TOTAL",S►Frac,"ITEMS",T,"AVERAGE",(S/T)►Frac,"TIP: 50% MORE","THAN X IS 1.5X"
+Goto W
+Lbl J
+ClrHome
+Disp "REGULAR POLYGON","TYPE 0 IF UNKNOWN"
+Input "SIDES N:",N
+Input "SIDE LENGTH:",S
+Input "APOTHEM:",A
+180/N→θ
+If S=0
+2Atan(θ)→S
+If A=0
+S/(2tan(θ))→A
+ClrHome
+Disp "SIDE",S,"APOTHEM",A,"AREA=(N/2)*S*APO",N/2*S*A,"INTERIOR ANGLE",180(N-2)/N
+Goto W
+Lbl K
+ClrHome
+Disp "DIAMETER/2=RADIUS"
+Input "RADIUS:",R
+Input "ARC DEGREES:",T
+ClrHome
+Disp "CHORD=2R*SIN(T/2)","2R",2R,"T/2",T/2,"CHORD",2Rsin(T/2)
+Pause 
+ClrHome
+Disp "ARC LENGTH",2πRT/360,"SECTOR AREA",πR²T/360,"INSCRIBED ANGLE",T/2,"OTHER ARC",360-T
+Goto W
+Lbl L
+ClrHome
+Disp "EACH ONE LOOKS LIKE","AX+BY <= C OR >= C"
+Input "HOW MANY:",M
+M→dim(L₁)
+M→dim(L₂)
+M→dim(L₃)
+For(I,1,M)
+ClrHome
+Disp "INEQUALITY",I,"AX+BY ? C"
+Input "A:",A
+Input "B:",B
+Input "C:",C
+Input "1 FOR <=, 2 FOR >=:",F
+If F=2
+Then
+⁻A→A
+⁻B→B
+⁻C→C
+End
+A→L₁(I)
+B→L₂(I)
+C→L₃(I)
+End
+ClrHome
+Disp "FIND MIN/MAX OF","PX+QY"
+Input "P:",P
+Input "Q:",Q
+ClrHome
+Disp "{X Y VALUE}"
+9ᴇ99→U
+⁻9ᴇ99→V
+For(I,1,M-1)
+For(H,I+1,M)
+L₁(I)L₂(H)-L₁(H)L₂(I)→D
+If abs(D)>ᴇ⁻9
+Then
+(L₃(I)L₂(H)-L₃(H)L₂(I))/D→X
+(L₁(I)L₃(H)-L₁(H)L₃(I))/D→Y
+1→G
+For(K,1,M)
+If L₁(K)X+L₂(K)Y>L₃(K)+ᴇ⁻9
+0→G
+End
+If G
+Then
+PX+QY→Z
+Disp {X,Y,Z}
+If Z<U
+Z→U
+If Z>V
+Z→V
+End
+End
+End
+End
+Disp "MIN",U,"MAX",V
+Goto W
+Lbl P
+ClrHome
+Disp "A:B=P:Q","B:C=R:S"
+Input "P:",P
+Input "Q:",Q
+Input "R:",R
+Input "S:",S
+PR→A
+QR→B
+QS→C
+ClrHome
+Disp "A",A,"B",B,"C",C,"A,B,C ARE SAVED.","QUIT AND TYPE YOUR","EXPRESSION, EX:","(2A+3B)/(4B+3C)"
+Goto W
+Lbl Q
+ClrHome
+Disp "K*ROOT(N*X^P)","MULTIPLY INSIDES 1ST"
+Input "OUTSIDE COEF K:",K
+Input "ROOT INDEX:",R
+Input "NUMBER INSIDE:",N
+Input "X POWER INSIDE:",P
+ClrHome
+Disp "ONE ROOT, INDEX",R,"NUMBER INSIDE",K^R*N,"TIMES X TO POWER",P
+Goto W
+Lbl R
+ClrHome
+Disp "AX²+BX+C=0"
+Input "A:",A
+Input "B:",B
+Input "C:",C
+B²-4AC→D
+ClrHome
+Disp "DISCRIMINANT",D
+If D≥0
+Then
+Disp "X=",((⁻B+√(D))/(2A))►Frac,((⁻B-√(D))/(2A))►Frac
+Else
+Disp "X=",(⁻B/(2A))►Frac,"PLUS/MINUS I TIMES",√(⁻D)/(2A)
+End
+Pause 
+⁻B/(2A)→H
+ClrHome
+Disp "VERTEX X",H►Frac,"VERTEX Y",(AH²+BH+C)►Frac,"SUM OF ROOTS",(⁻B/A)►Frac,"PRODUCT OF ROOTS",(C/A)►Frac
+Goto W
+Lbl S
+ClrHome
+Input "FIRST X:",A
+Input "FIRST Y:",B
+Input "SECOND X:",C
+Input "SECOND Y:",D
+ClrHome
+Disp "DISTANCE",√((C-A)²+(D-B)²),"MIDPOINT",{(A+C)/2,(B+D)/2}
+If C=A
+Then
+Disp "VERTICAL LINE X=",A
+Else
+(D-B)/(C-A)→M
+Disp "SLOPE",M►Frac,"Y-INTERCEPT",(B-MA)►Frac
+End
+Goto W
+Lbl T
+ClrHome
+Disp "2 GROUPS. FIND MAX","% OF A GROUP"
+Input "TOTAL PEOPLE:",N
+Input "BIG GROUP BY:",D
+Input "% WITH TRAIT:",P
+(N-D)/2→S
+S+D→B
+NP/100→T
+ClrHome
+Disp "SMALL GROUP",S,"BIG GROUP",B,"WITH TRAIT",T,"MAX % SMALL",100min(T,S)/S,"MAX % BIG",100min(T,B)/B
+Goto W

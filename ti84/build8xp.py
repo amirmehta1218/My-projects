@@ -67,7 +67,7 @@ def build_8xp(tokens, name):
     entry = (b"\x0d\x00" + len(data).to_bytes(2, "little") + b"\x05" + nm
              + b"\x00\x00" + len(data).to_bytes(2, "little") + data)
     comment = b"ACT math toolkit".ljust(42, b"\0")
-    header = b"**TI83F*\x1a\x0a\x00" + comment + len(entry).to_bytes(2, "little")
+    header = b"**TI83F*\x1a\x0a\x0a" + comment + len(entry).to_bytes(2, "little")
     chk = (sum(entry) & 0xFFFF).to_bytes(2, "little")
     return header + entry + chk
 
